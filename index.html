@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iseendani Mariaga — Hingamine · Teraapia · Teekond</title>
+  <meta name="description" content="Iseendani Mariaga (Maria Timberg) — FBR hingamisrännakud, holistiline regressiooni teraapia ja privaatüritused Tallinnas. Broneeri aeg tööpäeviti 10–17.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --bg-alt: #ede6da;
+      --card: #fbf9f5;
+      --sage: #2e4337;
+      --sage-light: #4a6354;
+      --sage-soft: #dfe6e0;
+      --clay: #b06c51;
+      --clay-hover: #96573e;
+      --text: #252926;
+      --muted: #5d635e;
+      --border: rgba(46, 67, 55, 0.13);
+      --radius: 20px;
+      --shadow: 0 12px 36px rgba(46, 67, 55, 0.06);
+      --danger: #9e3a2d;
+      --danger-bg: #fae9e6;
+      --ok: #26593b;
+      --ok-bg: #e4f0e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--sage);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 242, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-main {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--sage);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .nav-cta {
+      background: var(--sage);
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--sage-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 84px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.9vw, 4.1rem);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--clay);
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--sage-light);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .meta-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: all 0.22s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(46, 67, 55, 0.18);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--sage);
+      border: 1px solid rgba(46, 67, 55, 0.28);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sage);
+      background: rgba(46, 67, 55, 0.04);
+    }
+
+    /* Breathing Orb Visual */
+    .orb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .orb-ring {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(176, 108, 81, 0.16) 0%, rgba(46, 67, 55, 0.06) 65%, transparent 100%);
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    .orb-ring.r1 { width: 340px; height: 340px; opacity: 0.55; }
+    .orb-ring.r2 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(46, 67, 55, 0.18) 0%, rgba(176, 108, 81, 0.12) 70%, transparent 100%);
+      animation-delay: -1s;
+    }
+
+    .orb-core {
+      position: relative;
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2e4337 0%, #496152 55%, #b06c51 100%);
+      color: #fbf9f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(46, 67, 55, 0.22);
+      animation: breatheCore 7s ease-in-out infinite;
+    }
+
+    .orb-core .label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-style: italic;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .orb-core .sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+
+    @keyframes breatheCore {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Sections */
+    section {
+      padding: 78px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--clay);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .check-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--clay);
+      font-size: 0.86rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--sage);
+      color: #f4f1eb;
+      border-radius: 26px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(176, 108, 81, 0.25);
+      right: -70px;
+      bottom: -70px;
+    }
+
+    .about-card .quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-style: italic;
+      line-height: 1.38;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .stat span {
+      font-size: 0.81rem;
+      opacity: 0.84;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+      font-size: 0.99rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      background: var(--sage-soft);
+      color: var(--sage);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    /* Pricing */
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .price-card.featured {
+      background: var(--sage);
+      color: #f4f1eb;
+      border-color: var(--sage);
+    }
+
+    .price-card.featured h3,
+    .price-card.featured .price-amount {
+      color: #fff;
+    }
+
+    .price-card.featured p {
+      color: rgba(244, 241, 235, 0.84);
+    }
+
+    .badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--clay);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.85rem;
+      font-weight: 600;
+      color: var(--sage);
+      line-height: 1;
+      margin: 10px 0 4px;
+    }
+
+    .price-sub {
+      font-size: 0.86rem;
+      color: var(--clay);
+      font-weight: 500;
+    }
+
+    .price-card.featured .price-sub {
+      color: #e4b59f;
+    }
+
+    .fb-note {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--clay);
+      border-radius: 0 16px 16px 0;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .fb-note strong {
+      color: var(--sage);
+    }
+
+    /* Booking */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .booking-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--clay);
+      font-weight: 600;
+      margin: 24px 0 12px;
+      display: block;
+    }
+
+    .step-title:first-child { margin-top: 0; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .choice-btn:hover { border-color: var(--sage-light); }
+
+    .choice-btn.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      box-shadow: 0 0 0 2px rgba(46, 67, 55, 0.08);
+    }
+
+    .choice-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--sage);
+      margin-bottom: 3px;
+    }
+
+    .choice-btn small {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slot-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--sage);
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .slot-btn:hover { border-color: var(--sage); }
+
+    .slot-btn.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--sage);
+    }
+
+    .field input {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus { border-color: var(--sage); }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(158, 58, 45, 0.2); }
+    .alert.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(38, 89, 59, 0.2); }
+
+    /* Summary Card */
+    .summary-card {
+      position: sticky;
+      top: 90px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.89rem;
+    }
+
+    .summary-line span:first-child { color: var(--muted); }
+    .summary-line strong { color: var(--sage); text-align: right; }
+    .summary-line.discount strong { color: var(--clay); }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 0 8px;
+    }
+
+    .summary-total span { font-weight: 600; color: var(--sage); }
+    .summary-total strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      color: var(--sage);
+    }
+
+    .summary-note {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .saved-bookings {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+
+    .saved-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .saved-item strong { color: var(--sage); }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--sage);
+      color: #f4f1eb;
+      border-radius: 28px;
+      padding: 46px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .contact-box h2 {
+      color: #fff;
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: rgba(244, 241, 235, 0.85);
+      font-size: 0.98rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.93rem;
+      transition: background 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .contact-btn small {
+      color: #e4b59f;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 800px;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--sage);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 1rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; color: var(--clay); line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; color: var(--muted); font-size: 0.94rem; }
+
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--sage);
+    }
+
+    .social-pill:hover { background: var(--sage); color: #fff; }
+
+    @media (max-width: 920px) {
+      .hero,
+      .about-grid,
+      .booking-layout,
+      .contact-box,
+      .grid-3,
+      .grid-2,
+      .choice-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 44px 0 54px; gap: 34px; }
+      .orb-stage { min-height: 280px; }
+      .nav-links { display: none; }
+      .summary-card { position: static; }
+      .booking-card { padding: 24px 20px; }
+      .contact-box { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-main">Iseendani Mariaga</span>
+        <span class="brand-sub">Hingamine · Teraapia · Teekond</span>
+      </a>
+      <nav class="nav-links" aria-label="Põhimenüü">
+        <a href="#kes-ma-olen">Kes ma olen</a>
+        <a href="#teenused">FBR &amp; teenused</a>
+        <a href="#hinnakiri">Hinnakiri</a>
+        <a href="#broneerimine">Broneeri aeg</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#broneerimine" class="nav-cta">Broneeri seanss</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <span class="eyebrow">Iseendani Mariaga · Maria Timberg</span>
+        <h1>Kõige olulisem koht, kuhu jõuda, on <em>iseenda juurde</em></h1>
+        <p class="hero-quote">FBR hingamisrännakud · Holistiline regressiooni teraapia · Privaatüritused</p>
+        <p>
+          Loon hingamisruume, teraapiaid ja praktikume, kus ei pea olema tugev, tubli ega täiuslik —
+          vaid võid tulla ja olla täpselt sellisena, nagu oled.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip">Tööpäeviti E–R 10:00–17:00</span>
+          <span class="meta-chip">Seanss 90 €</span>
+          <span class="meta-chip">10 seansi pakett −15%</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#broneerimine" class="btn btn-primary">Broneeri aeg</a>
+          <a href="#kes-ma-olen" class="btn btn-outline">Minu lugu</a>
+        </div>
+      </div>
+
+      <div class="orb-stage" aria-hidden="true">
+        <div class="orb-ring r1"></div>
+        <div class="orb-ring r2"></div>
+        <div class="orb-core">
+          <div class="label" id="breathPrompt">Hinga sisse…</div>
+          <div class="sub">iseenda juurde</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kes ma olen -->
+    <section id="kes-ma-olen" class="section-alt">
+      <div class="container about-grid">
+        <div class="about-card">
+          <div class="quote">
+            „Kõige suuremast kriisist võib sündida kõige ilusam pööre sinu elus. Astu kasvõi üks väike samm korraga. Ja palun, ära jää üksi.“
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>300 h</strong>
+              <span>FBR kursus Breathwork Estonias (Gert Reinberg)</span>
+            </div>
+            <div class="stat">
+              <strong>8 aastat</strong>
+              <span>teadlikku enesearengut ja teraapiaõpinguid</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="eyebrow">Kes ma olen</span>
+          <h2 style="font-size: clamp(2.1rem, 3.6vw, 3rem); margin-bottom: 18px;">Mina olen Maria</h2>
+          <p>
+            Minu viimased kaheksa aastat on olnud teadliku enesearengu, eneseavastamise ja sisemise kasvamise teekond.
+            Kõige suuremast kriisist, kaotusest ja leinast sai alguse suurim muutus ja kasvamine.
+          </p>
+          <p>
+            Olen õppinud <strong>Holistika Instituudis</strong> holistilist regressiooni teraapiat ning täiendanud oma teadmisi
+            ja oskusi erinevate enesetöö ja teraapia lähenemiste kaudu. Hingamistööni viis mind soov leida lahendus enda igapäevasele
+            ärevusele, mis tulenes kiirest elutempost ja mõtete virrvarrist.
+          </p>
+          <p>
+            Olen läbinud <strong>300 akadeemilisest tunnist</strong> koosneva <strong>Facilitated Breath Repatterning (FBR)</strong>
+            hingamispraktika kursuse Gert Reinbergi juhendamisel (<strong>Breathwork Estonia</strong>).
+            <em>Iseendani Mariaga</em> on sündinud soovist oma kogemust ka teistega jagada.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Breathwork Estonia tiim</span>
+            <span class="pill">Holistika Instituut</span>
+            <span class="pill">FBR hingamisrännakud</span>
+            <span class="pill">Sinu Ruum · Tallinn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FBR & teenused -->
+    <section id="teenused">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Teenused ja praktika</span>
+          <h2>Mis on FBR hingamisrännak?</h2>
+          <p>
+            FBR ehk <strong>Facilitated Breath Repatterning</strong> on juhendatud hingamispraktika, mis aitab luua sügavamat
+            kontakti iseenda ja oma kehaga. Rännak kestab ligikaudu <strong>2 tundi</strong> — alustame häälestumisega,
+            liigume aktiivsema hingamisprotsessi juurde ning lõpetame lõõgastumise ja kogetu teadvustamisega.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-num">01 · Kellele sobib?</span>
+            <h3>Kui tempo ei lase peatuda</h3>
+            <ul class="check-list">
+              <li>Tunned igapäevaelus palju stressi ja pingeid</li>
+              <li>Mõtted ei taha kuidagi peatuda</li>
+              <li>Soovid paremini mõista oma tundeid ja keha</li>
+              <li>Tahad võtta kaks tundi lihtsalt iseendale</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">02 · Mida see anda võib?</span>
+            <h3>Sügavam rahu ja kontakt</h3>
+            <ul class="check-list">
+              <li>Parema kontakti iseenda ja oma kehaga</li>
+              <li>Võimaluse märgata ja mõista emotsioone</li>
+              <li>Sügavama lõõgastuse ja rahunemise</li>
+              <li>Teadlikkuse oma hingamismustritest</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">03 · Muud teenused</span>
+            <h3>Teraapia &amp; privaatüritused</h3>
+            <p style="margin-top: 8px;">
+              Lisaks hingamisrännakutele pakun <strong>holistilist regressiooni teraapiat</strong> ning viin läbi
+              <strong>privaatüritusi ja grupirännakuid</strong> väiksematele ja suurematele seltskondadele.
+            </p>
+            <p style="margin-top: 12px; font-size: 0.86rem;">
+              <em>Varasem hingamiskogemus ei ole vajalik — tule sellisena, nagu oled.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hinnakiri -->
+    <section id="hinnakiri" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Hinnakiri</span>
+          <h2>Selged hinnad ja soodustused</h2>
+          <p>Seansse saab broneerida tööpäeviti (E–R) ajavahemikus <strong>10:00–17:00</strong>.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card price-card">
+            <div>
+              <span class="card-num">Üksikseanss</span>
+              <h3>Tavaseanss</h3>
+              <div class="price-amount">90 €</div>
+              <div class="price-sub">1 seanss</div>
+              <p style="margin-top: 12px;">
+                Individuaalne seanss Sinu valitud ruumis — <strong>Sinu Ruum</strong>, <strong>Üks Maja</strong> või veebis.
+              </p>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="quickSelect('single', 'standard')">Vali see</button>
+          </div>
+
+          <div class="card price-card featured">
+            <span class="badge">−15% soodustus</span>
+            <div>
+              <span class="card-num" style="color:#e4b59f;">Parim valik</span>
+              <h3>10 seansi pakett</h3>
+              <div class="price-amount">765 €</div>
+              <div class="price-sub">76,50 € / seanss (säästad 135 €)</div>
+              <p style="margin-top: 12px;">
+                Sügavam ja järjepidev teekond. Kümne seansi ostul kehtib <strong>15% soodustus</strong> tavahinnast (900 €).
+              </p>
+            </div>
+            <button class="btn" style="background:#b06c51; color:#fff;" type="button" onclick="quickSelect('pack10', 'standard')">Vali 10 seanssi</button>
+          </div>
+
+          <div class="card price-card">
+            <span class="badge">Soodushind</span>
+            <div>
+              <span class="card-num">Soodustus</span>
+              <h3>Pensionärid &amp; lapsed</h3>
+              <div class="price-amount">76,50 €*</div>
+              <div class="price-sub">*näidisena −15% soodustus</div>
+              <p style="margin-top: 12px;">
+                Kehtib soodustus pensionäridele ja lastele/noortele. Täpse protsendi kinnitab Maria enne avaldamist.
+              </p>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="quickSelect('single', 'pensioner')">Vali soodushind</button>
+          </div>
+        </div>
+
+        <div class="fb-note">
+          <strong>Lisavõimalused ja privaatüritused:</strong> Facebooki lehel on ka info FBR grupihingamiste ja eraürituste kohta
+          (nt <em>hingamisrännak kahele</em>, <em>grupp 3–5 in</em> ja suuremad seltskonnad).
+          Küsi julgelt pakkumist e-postil <a href="mailto:mariatimberg89@gmail.com" style="text-decoration:underline;">mariatimberg89@gmail.com</a>
+          või WhatsAppis <a href="tel:+37253225360" style="text-decoration:underline;">+372 5322 5360</a>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Broneerimissüsteem -->
+    <section id="broneerimine">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Broneerimine</span>
+          <h2>Broneeri oma aeg</h2>
+          <p>Vali sobiv ruum, teenus, soodustus ja tööpäevane aeg (E–R kell 10:00–17:00). Hind arvutatakse automaatselt.</p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-card" id="bookingForm" novalidate>
+            <span class="step-title">1. Vali ruum</span>
+            <div class="choice-grid" id="roomChoices">
+              <button type="button" class="choice-btn active" data-room="Sinu Ruum (Tallinn)">
+                <strong>Sinu Ruum</strong>
+                <small>Hubane ja toetav ruum Tallinnas</small>
+              </button>
+              <button type="button" class="choice-btn" data-room="Üks Maja (Tallinn)">
+                <strong>Üks Maja</strong>
+                <small>Valgusküllane keskus Tallinnas</small>
+              </button>
+              <button type="button" class="choice-btn" data-room="Veebiseanss (Zoom)">
+                <strong>Veebiseanss</strong>
+                <small>Mugavalt oma kodust Zoomis</small>
+              </button>
+            </div>
+
+            <span class="step-title">2. Vali seansside arv</span>
+            <div class="choice-grid" style="grid-template-columns: repeat(2, 1fr);" id="packageChoices">
+              <button type="button" class="choice-btn active" data-package="single">
+                <strong>1 seanss</strong>
+                <small>Tavahind 90 €</small>
+              </button>
+              <button type="button" class="choice-btn" data-package="pack10">
+                <strong>10 seansi pakett</strong>
+                <small>−15% soodustus (76,50 € / seanss)</small>
+              </button>
+            </div>
+
+            <span class="step-title">3. Hinna kategooria</span>
+            <div class="choice-grid" id="discountChoices">
+              <button type="button" class="choice-btn active" data-discount="standard">
+                <strong>Tavaklient</strong>
+                <small>Tavahind</small>
+              </button>
+              <button type="button" class="choice-btn" data-discount="pensioner">
+                <strong>Pensionär</strong>
+                <small>Soodustus −15%*</small>
+              </button>
+              <button type="button" class="choice-btn" data-discount="child">
+                <strong>Laps / noor</strong>
+                <small>Soodustus −15%*</small>
+              </button>
+            </div>
+
+            <span class="step-title">4. Vali kuupäev ja kellaaeg (E–R 10:00–17:00)</span>
+            <div class="field" style="max-width: 280px; margin-bottom: 14px;">
+              <label for="bookingDate">Kuupäev (ainult tööpäevad)</label>
+              <input type="date" id="bookingDate" required>
+            </div>
+            <div class="alert error" id="weekendAlert">
+              Broneerida saab ainult <strong>tööpäeviti (E–R) kell 10:00–17:00</strong>. Valisin automaatselt lähima tööpäeva.
+            </div>
+
+            <div class="slots-grid" id="timeSlots" style="margin-top: 12px;">
+              <button type="button" class="slot-btn active" data-time="10:00">10:00</button>
+              <button type="button" class="slot-btn" data-time="11:30">11:30</button>
+              <button type="button" class="slot-btn" data-time="13:00">13:00</button>
+              <button type="button" class="slot-btn" data-time="14:30">14:30</button>
+              <button type="button" class="slot-btn" data-time="16:00">16:00</button>
+            </div>
+
+            <span class="step-title">5. Sinu andmed</span>
+            <div class="form-row">
+              <div class="field">
+                <label for="clientName">Nimi *</label>
+                <input type="text" id="clientName" placeholder="nt Mari Tamm" required>
+              </div>
+              <div class="field">
+                <label for="clientEmail">E-post *</label>
+                <input type="email" id="clientEmail" placeholder="mari@näide.ee" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="clientPhone">Telefon / WhatsApp</label>
+                <input type="tel" id="clientPhone" placeholder="+372 5XXX XXXX">
+              </div>
+              <div class="field">
+                <label for="clientNote">Lisainfo / soovid</label>
+                <input type="text" id="clientNote" placeholder="nt esimene hingamisrännak">
+              </div>
+            </div>
+
+            <div class="alert error" id="formError"></div>
+            <div class="alert ok" id="formSuccess"></div>
+          </form>
+
+          <aside class="summary-card">
+            <h3>Kokkuvõte</h3>
+            <div class="summary-line"><span>Ruum</span><strong id="sumRoom">Sinu Ruum (Tallinn)</strong></div>
+            <div class="summary-line"><span>Pakett</span><strong id="sumPackage">1 seanss</strong></div>
+            <div class="summary-line"><span>Kategooria</span><strong id="sumCategory">Tavaklient</strong></div>
+            <div class="summary-line"><span>Aeg</span><strong id="sumDateTime">—</strong></div>
+            <div class="summary-line"><span>Baashind</span><strong id="sumBase">90,00 €</strong></div>
+            <div class="summary-line discount" id="sumDiscountRow" style="display:none;">
+              <span id="sumDiscountLabel">Soodustus</span>
+              <strong id="sumDiscount">−0,00 €</strong>
+            </div>
+
+            <div class="summary-total">
+              <span>Kokku tasuda</span>
+              <strong id="sumTotal">90,00 €</strong>
+            </div>
+            <p class="summary-note">
+              Näidisbroneering salvestub Sinu brauserisse. Päris broneeringupäringu saatmiseks vajuta allolevat e-kirja nuppu.
+            </p>
+
+            <button type="button" class="btn btn-primary" id="submitBookingBtn" style="width:100%; padding:15px;">
+              Kinnita proovibroneering
+            </button>
+            <a id="mailtoBookingLink" href="#" class="btn btn-outline" style="width:100%; margin-top:10px; font-size:0.88rem;">
+              Saada päring e-postiga
+            </a>
+
+            <div class="saved-bookings" id="savedBookingsWrap" style="display:none;">
+              <strong>Sinu proovibroneeringud:</strong>
+              <div id="savedBookingsList"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- KKK -->
+    <section id="kkk" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Hea teada</span>
+          <h2>Korduma kippuvad küsimused</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Kas peab olema varasem hingamiskogemus?</summary>
+            <p>
+              Ei! Sa ei pea olema varem hingamispraktikatega kokku puutunud ega oskama mediteerida.
+              Rännakul juhendan Sind samm-sammult ning selgitan kogu protsessi. Sa ei pea tulema kindla eesmärgi ega ootusega.
+            </p>
+          </details>
+          <details>
+            <summary>Kui kaua hingamisrännak kestab?</summary>
+            <p>
+              Hingamisrännak kestab ligikaudu 2 tundi ning sisaldab sissejuhatust, juhendatud hingamisprotsessi,
+              lõõgastumist ja kogetu integreerimist.
+            </p>
+          </details>
+          <details>
+            <summary>Millal FBR hingamispraktika ei sobi?</summary>
+            <p>
+              Aktiivne hingamispraktika ei sobi kõigile. Teatud terviseseisundite korral võib see olla vastunäidustatud
+              või vajada eelnevat arstiga konsulteerimist. Kirjuta mulle privaatselt ja arutame vajadusel koos läbi.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow" style="color:#e4b59f;">Kontakt</span>
+            <h2>Astu esimene väike samm</h2>
+            <p>
+              Kui need mõtted Sind kõnetasid või soovid küsida sobiva seansi, privaatürituse või vastunäidustuste kohta,
+              võta minuga julgelt ühendust.
+            </p>
+          </div>
+          <div class="contact-grid">
+            <a href="tel:+37253225360" class="contact-btn">
+              <span>+372 5322 5360</span>
+              <small>Telefon / WhatsApp</small>
+            </a>
+            <a href="mailto:mariatimberg89@gmail.com" class="contact-btn">
+              <span>mariatimberg89@gmail.com</span>
+              <small>E-post</small>
+            </a>
+            <a href="https://www.facebook.com/people/Iseendani-Mariaga/61596203141506/" target="_blank" rel="noopener" class="contact-btn">
+              <span>Iseendani Mariaga</span>
+              <small>Facebook ↗</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Iseendani Mariaga · Maria Timberg · Väärtuspunkt OÜ (reg.kood 17489637)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href="https://www.facebook.com/people/Iseendani-Mariaga/61596203141506/" target="_blank" rel="noopener" class="social-pill">Facebook ↗</a>
+        <a href="https://fienta.com/et/hingamisrannak-214997" target="_blank" rel="noopener" class="social-pill">Fienta ↗</a>
+        <a href="https://www.breathworkestonia.com/" target="_blank" rel="noopener" class="social-pill">Breathwork Estonia ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Breathing orb prompt
+    const promptEl = document.getElementById('breathPrompt');
+    let inhale = true;
+    setInterval(() => {
+      inhale = !inhale;
+      promptEl.textContent = inhale ? 'Hinga sisse…' : 'Hinga välja…';
+    }, 3500);
+
+    // Booking state
+    const PRICE_PER_SESSION = 90;
+    const PACK10_DISCOUNT = 0.15;
+    const GROUP_DISCOUNT = 0.15;
+
+    const state = {
+      room: 'Sinu Ruum (Tallinn)',
+      pkg: 'single',
+      discount: 'standard',
+      date: '',
+      time: '10:00'
+    };
+
+    const dateInput = document.getElementById('bookingDate');
+    const weekendAlert = document.getElementById('weekendAlert');
+    const formError = document.getElementById('formError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function formatEUR(val) {
+      return val.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function toISODate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function nextWeekday(dateObj) {
+      const d = new Date(dateObj);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      return d;
+    }
+
+    const initialDate = nextWeekday(new Date());
+    dateInput.min = toISODate(new Date());
+    dateInput.value = toISODate(initialDate);
+    state.date = dateInput.value;
+
+    function formatDisplayDate(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function calculatePricing() {
+      const sessions = state.pkg === 'pack10' ? 10 : 1;
+      const base = sessions * PRICE_PER_SESSION;
+      let rate = 0;
+      let label = '';
+
+      if (state.pkg === 'pack10') {
+        rate = PACK10_DISCOUNT;
+        label = state.discount === 'standard'
+          ? '10 seansi pakett (−15%)'
+          : '10 seansi / soodushind (−15%)';
+      } else if (state.discount === 'pensioner') {
+        rate = GROUP_DISCOUNT;
+        label = 'Pensionäri soodustus (−15%*)';
+      } else if (state.discount === 'child') {
+        rate = GROUP_DISCOUNT;
+        label = 'Lapse soodustus (−15%*)';
+      }
+
+      const discountAmount = base * rate;
+      return { base, discountAmount, total: base - discountAmount, label };
+    }
+
+    function updateSummary() {
+      const { base, discountAmount, total, label } = calculatePricing();
+      const catNames = { standard: 'Tavaklient', pensioner: 'Pensionär', child: 'Laps / noor' };
+
+      document.getElementById('sumRoom').textContent = state.room;
+      document.getElementById('sumPackage').textContent = state.pkg === 'pack10' ? '10 seansi pakett' : '1 seanss';
+      document.getElementById('sumCategory').textContent = catNames[state.discount];
+      document.getElementById('sumDateTime').textContent = `${formatDisplayDate(state.date)} kell ${state.time}`;
+      document.getElementById('sumBase').textContent = formatEUR(base);
+      document.getElementById('sumTotal').textContent = formatEUR(total);
+
+      const discRow = document.getElementById('sumDiscountRow');
+      if (discountAmount > 0) {
+        discRow.style.display = 'flex';
+        document.getElementById('sumDiscountLabel').textContent = label;
+        document.getElementById('sumDiscount').textContent = '−' + formatEUR(discountAmount);
+      } else {
+        discRow.style.display = 'none';
+      }
+
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const note = document.getElementById('clientNote').value.trim();
+      const subject = encodeURIComponent(`Iseendani Mariaga — broneering (${state.room}, ${formatDisplayDate(state.date)} ${state.time})`);
+      const body = encodeURIComponent(
+        `Tere Maria!\n\nSoovin broneerida seansi:\n` +
+        `- Ruum: ${state.room}\n` +
+        `- Pakett: ${state.pkg === 'pack10' ? '10 seansi pakett' : '1 seanss'}\n` +
+        `- Kategooria: ${catNames[state.discount]}\n` +
+        `- Kuupäev ja aeg: ${formatDisplayDate(state.date)} kell ${state.time}\n` +
+        `- Eeldatav hind: ${formatEUR(total)}\n` +
+        (name ? `- Nimi: ${name}\n` : '') +
+        (email ? `- E-post: ${email}\n` : '') +
+        (phone ? `- Telefon: ${phone}\n` : '') +
+        (note ? `- Lisainfo: ${note}\n` : '') +
+        `\nAitäh!`
+      );
+      document.getElementById('mailtoBookingLink').href = `mailto:mariatimberg89@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function bindChoiceGroup(containerId, attr, stateKey) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[stateKey] = btn.dataset[attr];
+          updateSummary();
+        });
+      });
+    }
+
+    bindChoiceGroup('roomChoices', 'room', 'room');
+    bindChoiceGroup('packageChoices', 'package', 'pkg');
+    bindChoiceGroup('discountChoices', 'discount', 'discount');
+    bindChoiceGroup('timeSlots', 'time', 'time');
+
+    dateInput.addEventListener('change', () => {
+      if (!dateInput.value) return;
+      const picked = new Date(dateInput.value + 'T12:00:00');
+      if (picked.getDay() === 0 || picked.getDay() === 6) {
+        weekendAlert.classList.add('show');
+        dateInput.value = toISODate(nextWeekday(picked));
+      } else {
+        weekendAlert.classList.remove('show');
+      }
+      state.date = dateInput.value;
+      updateSummary();
+    });
+
+    ['clientName', 'clientEmail', 'clientPhone', 'clientNote'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSummary);
+    });
+
+    function quickSelect(pkg, discount) {
+      state.pkg = pkg;
+      state.discount = discount;
+      document.querySelectorAll('#packageChoices button').forEach(b => {
+        b.classList.toggle('active', b.dataset.package === pkg);
+      });
+      document.querySelectorAll('#discountChoices button').forEach(b => {
+        b.classList.toggle('active', b.dataset.discount === discount);
+      });
+      updateSummary();
+      document.getElementById('broneerimine').scrollIntoView({ behavior: 'smooth' });
+    }
+    window.quickSelect = quickSelect;
+
+    const STORAGE_KEY = 'iseendani_mariaga_demo_bookings';
+    function renderSavedBookings() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const wrap = document.getElementById('savedBookingsWrap');
+      const listEl = document.getElementById('savedBookingsList');
+      if (!list.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      listEl.innerHTML = list.slice(-3).reverse().map(b =>
+        `<div class="saved-item"><strong>${b.room}</strong> · ${b.date} ${b.time}<br>${b.pkg} · ${b.total} (${b.name})</div>`
+      ).join('');
+    }
+
+    document.getElementById('submitBookingBtn').addEventListener('click', () => {
+      formError.classList.remove('show');
+      formSuccess.classList.remove('show');
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      if (!name || !email || !email.includes('@')) {
+        formError.textContent = 'Palun sisesta oma nimi ja korrektne e-posti aadress.';
+        formError.classList.add('show');
+        return;
+      }
+      const { total } = calculatePricing();
+      const booking = {
+        room: state.room,
+        pkg: state.pkg === 'pack10' ? '10 seansi pakett' : '1 seanss',
+        date: formatDisplayDate(state.date),
+        time: state.time,
+        total: formatEUR(total),
+        name
+      };
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      list.push(booking);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      formSuccess.innerHTML = `Proovibroneering salvestatud! <strong>${booking.room}</strong>, ${booking.date} kell ${booking.time}, summa <strong>${booking.total}</strong>.`;
+      formSuccess.classList.add('show');
+      renderSavedBookings();
+    });
+
+    updateSummary();
+    renderSavedBookings();
+  </script>
+</body>
+</html>
