@@ -2,7 +2,8 @@
 <html lang="et">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2eb">
   <title>Iseendani Mariaga — Hingamine · Teraapia · Teekond</title>
   <meta name="description" content="Iseendani Mariaga (Maria Timberg) — FBR hingamisrännakud, holistiline regressiooni teraapia ja privaatüritused Tallinnas. Broneeri aeg tööpäeviti 10–17.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +130,106 @@
     .nav-cta:hover {
       background: var(--sage-light);
       transform: translateY(-1px);
+    }
+
+    /* Mobile Hamburger & Drawer */
+    .menu-toggle {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--sage);
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 5% 20px;
+      background: rgba(251, 249, 245, 0.98);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--sage);
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a:active {
+      background: var(--sage-soft);
+    }
+
+    .mobile-drawer .drawer-cta {
+      margin-top: 8px;
+      background: var(--sage);
+      color: #fff;
+      text-align: center;
+      border-radius: 999px;
+      padding: 13px 18px;
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      background: rgba(251, 249, 245, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(46, 67, 55, 0.08);
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .mobile-bar .mb-call {
+      background: var(--bg-alt);
+      color: var(--sage);
+      border: 1px solid var(--border);
+      flex: 0.65;
+    }
+
+    .mobile-bar .mb-book {
+      background: var(--sage);
+      color: #fff;
     }
 
     /* Hero */
@@ -865,6 +966,14 @@
     .social-pill:hover { background: var(--sage); color: #fff; }
 
     @media (max-width: 920px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .container {
+        width: 92%;
+      }
+
       .hero,
       .about-grid,
       .booking-layout,
@@ -876,12 +985,111 @@
         grid-template-columns: 1fr;
       }
 
-      .hero { padding: 44px 0 54px; gap: 34px; }
-      .orb-stage { min-height: 280px; }
-      .nav-links { display: none; }
-      .summary-card { position: static; }
-      .booking-card { padding: 24px 20px; }
-      .contact-box { padding: 32px 24px; }
+      section {
+        padding: 52px 0;
+      }
+
+      .nav {
+        padding: 12px 0;
+      }
+
+      .brand-main {
+        font-size: 1.38rem;
+      }
+
+      .brand-sub {
+        font-size: 0.58rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .hero {
+        padding: 34px 0 42px;
+        gap: 28px;
+        text-align: left;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.15rem, 8.5vw, 2.8rem);
+      }
+
+      .hero-quote {
+        font-size: 1.25rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .orb-stage {
+        min-height: 230px;
+      }
+
+      .orb-ring.r1 { width: 235px; height: 235px; }
+      .orb-ring.r2 { width: 185px; height: 185px; }
+      .orb-core { width: 158px; height: 158px; padding: 14px; }
+      .orb-core .label { font-size: 1.32rem; }
+      .orb-core .sub { font-size: 0.64rem; }
+
+      .about-card {
+        padding: 28px 22px;
+      }
+
+      .about-card .quote {
+        font-size: 1.38rem;
+      }
+
+      .card {
+        padding: 22px 20px;
+      }
+
+      .summary-card {
+        position: static;
+        padding: 24px 20px;
+      }
+
+      .booking-card {
+        padding: 22px 18px;
+      }
+
+      .slots-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .slot-btn {
+        padding: 12px 6px;
+        text-align: center;
+        font-size: 0.88rem;
+      }
+
+      #groupSizeChoices {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 28px 20px;
+      }
+
+      footer {
+        padding: 28px 0 36px;
+      }
     }
   </style>
 </head>
@@ -900,7 +1108,18 @@
         <a href="#kontakt">Kontakt</a>
         <a href="#broneerimine" class="nav-cta">Broneeri seanss</a>
       </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ava menüü" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobiilimenüü">
+      <a href="#kes-ma-olen">Kes ma olen</a>
+      <a href="#teenused">FBR &amp; teenused</a>
+      <a href="#hinnakiri">Hinnakiri</a>
+      <a href="#kkk">Korduma kippuvad küsimused</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#broneerimine" class="drawer-cta">Broneeri aeg</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -1293,7 +1512,29 @@
     </div>
   </footer>
 
+  <!-- Sticky mobile action bar -->
+  <div class="mobile-bar" aria-label="Kiirnupud">
+    <a href="tel:+37253225360" class="mb-call">Helista</a>
+    <a href="#broneerimine" class="mb-book">Broneeri aeg</a>
+  </div>
+
   <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
     // Breathing orb prompt
     const promptEl = document.getElementById('breathPrompt');
     let inhale = true;
